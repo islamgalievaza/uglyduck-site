@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ugly Duck — тренер по питанию и тренировкам в Telegram</title>
+<meta name="description" content="Ugly Duck — Telegram-бот, который считает еду по фото, ведёт тренировки и помогает прийти к цели по весу. Подписка, оплата картами Uzcard, Humo, Visa, Mastercard.">
+<!-- v1.0 (02.12.2026): сайт uglyduck.uz. Нужен для проверки сайта в Rahmat (что продаём, цены, оферта, контакты) и для страницы оплаты /pay. -->
+<style>
+:root{--bg:#000;--card:#121214;--line:#2c2c2e;--fg:#f5f5f7;--muted:#9a9aa0;--accent:#ffd60a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px)} h2{font-size:24px} h3{font-size:17px}
+p{margin:0} .muted{color:var(--muted)}
+a{color:var(--accent)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--fg);text-decoration:none}
+.logo img{width:40px;height:40px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.hero>div{display:flex;flex-direction:column;gap:16px;min-width:0}
+.hero img{width:180px;height:180px}
+@media (max-width:600px){.hero{grid-template-columns:1fr}.hero img{width:120px;height:120px;order:-1}}
+.btn{display:inline-block;align-self:flex-start;background:var(--accent);color:#000;font-weight:600;text-decoration:none;border-radius:14px;padding:14px 22px}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.price{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;color:#000;background:var(--accent);border-radius:99px;padding:2px 10px}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.cards{display:flex;flex-wrap:wrap;gap:8px}
+.cards span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <a class="logo" href="/"><img src="duck/happy.webp" alt="" width="40" height="40">Ugly Duck</a>
+    <a href="https://t.me/uglyduck_game">@uglyduck_game</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Тренер по питанию и тренировкам прямо в Telegram</h1>
+      <p class="muted">Присылаешь фото еды — бот считает калории и белок. Говоришь голосом, что сделал в зале — он записывает подходы. Каждый день видно, идёшь ли ты к своей цели по весу.</p>
+      <a class="btn" href="https://t.me/uglyduck_game">Открыть бота</a>
+    </div>
+    <img src="duck/happy.webp" alt="Утёнок — талисман Ugly Duck" width="180" height="180">
+  </div>
+
+  <section>
+    <h2>Что умеет</h2>
+    <div class="grid">
+      <div class="card"><h3>Еда по фото</h3><p class="muted">Калории, белки, жиры и углеводы по фотографии тарелки, включая узбекские блюда и меню кафе Ташкента.</p></div>
+      <div class="card"><h3>Тренер, который помнит тебя</h3><p class="muted">Отвечает на вопросы про питание и тренировки с учётом твоей анкеты, цели и того, что ты ел сегодня.</p></div>
+      <div class="card"><h3>Меню на день</h3><p class="muted">Идеи еды и готовые корзинки из магазина под твою норму калорий.</p></div>
+      <div class="card"><h3>Тренировки и прогресс</h3><p class="muted">Программа, запись подходов голосом, рекорды и отчёт в мини-приложении.</p></div>
+    </div>
+    <p class="muted">Ugly Duck — не медицинская услуга и не заменяет консультацию врача.</p>
+  </section>
+
+  <section id="tariffs">
+    <h2>Тарифы</h2>
+    <div class="grid">
+      <div class="card"><span class="tag">Старт</span><div class="price">0 сум</div><p>Пробная неделя: 7 дней, все функции, без карты.</p></div>
+      <div class="card"><div class="price">59 000 сум</div><p>Месяц, 30 дней. Продлевается автоматически, отменить можно в любой момент.</p></div>
+      <div class="card"><div class="price">149 000 сум</div><p>3 месяца, 90 дней. Потом — месяц автоматически.</p></div>
+    </div>
+    <p class="muted">После пробной недели бот может предложить первый месяц со скидкой — 39 000 сум. Точная цена всегда видна на странице оплаты до платежа.</p>
+  </section>
+
+  <section>
+    <h2>Как оплатить и отменить</h2>
+    <ol>
+      <li>В боте напиши «подписка» и нажми «Оформить» — откроется страница оплаты с твоим тарифом.</li>
+      <li>Отметь согласие с <a href="oferta.html">офертой</a> и автопродлением, введи телефон для чека.</li>
+      <li>Карту вводишь на защищённой странице платёжной системы Rahmat (АО «Multicard Payment»). Номер карты к нам не попадает.</li>
+      <li>Бот сразу пишет, до какого числа действует подписка. За день до продления — напоминание.</li>
+      <li>Отменить автопродление: напиши боту «подписка» → «Отменить автопродление». Доступ сохранится до конца оплаченного периода.</li>
+    </ol>
+    <div class="cards"><span>Uzcard</span><span>Humo</span><span>Visa</span><span>Mastercard</span></div>
+    <p class="muted">После оплаты формируется электронный фискальный чек.</p>
+  </section>
+
+  <section>
+    <h2>Контакты</h2>
+    <p>Исполнитель: Исламгалиев Азамат Алмазович, самозанятый, Республика Узбекистан, г. Ташкент.</p>
+    <p>Поддержка: Telegram <a href="https://t.me/uglyduck_game">@uglyduck_game</a> — напиши /help или просто опиши проблему.</p>
+  </section>
+
+  <footer>
+    <a href="oferta.html">Публичная оферта</a>
+    <span>© 2026 Ugly Duck</span>
+  </footer>
+</main>
+</body>
+</html>
