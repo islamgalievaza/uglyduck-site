@@ -7,13 +7,18 @@
 <meta name="description" content="Фоткаешь еду — бот считает калории. Голосом записываешь зал. Тренер пишет первым и не даёт бросить. 7 дней бесплатно, без карты.">
 <meta property="og:title" content="Ugly Duck — из гадкого утёнка в лебедя к Наврузу">
 <meta property="og:description" content="Тренер по еде и залу прямо в Telegram. 7 дней бесплатно.">
-<meta property="og:image" content="https://uglyduck.uz/img/feature_2.webp">
+<meta property="og:image" content="https://uglyduck.uz/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/webp" href="duck/happy.webp">
 <link rel="apple-touch-icon" href="duck/happy.webp">
+<link rel="alternate" hreflang="ru" href="https://uglyduck.uz/">
+<link rel="alternate" hreflang="uz" href="https://uglyduck.uz/uz/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap">
-<!-- v3.7 (02.12.2026): на первом экране — переписка с ботом (фото плова → калории, голосовое про зал → рекорд) вместо ступенек; жёсткий тон с матом; утки в тонах ×2; картинки без lazy (в окне просмотра не грузились). v3.6: блок «Мои первые 5 дней» — реальные цифры Азамата из бота (24.11→29.11: −0,7 кг, −0,7% жира, +0,2 кг мышц, 47 фото еды). v3.5: фото автора — селфи Азамата кружком с градиентной обводкой (бренд/Азамат селфи 2 v1.0.jpg) + утёнок-стикер. v3.3: «Твой путь» — утята на растущих ступеньках, крупнее заголовки шагов, починен блок бонусов, цены и кнопки на телефоне, иконка вкладки. v3.2: люди убраны — везде утята в разных позах (герой: грустный → с казаном → с медалью). v3.1: единые картинки превращения (1/3/6, края растворены), правки по чек-листу конверсии (оффер в подзаголовке, «7 дней бесплатно» на кнопках, блок «Без риска»). v3.0: по приёмам лендинга Тимочко — жирный+курсив в заголовках, ключевые слова градиентом, карусель «7 дней»,
+<!-- v3.9 (02.12.2026): калькулятор «сколько успеешь к Наврузу» (темпы бота), «Угадай калории в кафе» (данные Caravan из справочника бота), сравнение с приложением-счётчиком и живым тренером, скрытый блок отзывов, короче подзаголовок на телефоне, og-картинка jpg, заготовка Метрики и Meta Pixel (ID пустые). v3.8: текст автора — история названия (спортзал отца «Гадкий утёнок», 25 руб.) и честный круг с весом (78 кг в 2025 → 89,4 к ноябрю 2026), в голосе Азамата. v3.7: на первом экране — переписка с ботом (фото плова → калории, голосовое про зал → рекорд) вместо ступенек; жёсткий тон с матом; утки в тонах ×2; картинки без lazy (в окне просмотра не грузились). v3.6: блок «Мои первые 5 дней» — реальные цифры Азамата из бота (24.11→29.11: −0,7 кг, −0,7% жира, +0,2 кг мышц, 47 фото еды). v3.5: фото автора — селфи Азамата кружком с градиентной обводкой (бренд/Азамат селфи 2 v1.0.jpg) + утёнок-стикер. v3.3: «Твой путь» — утята на растущих ступеньках, крупнее заголовки шагов, починен блок бонусов, цены и кнопки на телефоне, иконка вкладки. v3.2: люди убраны — везде утята в разных позах (герой: грустный → с казаном → с медалью). v3.1: единые картинки превращения (1/3/6, края растворены), правки по чек-листу конверсии (оффер в подзаголовке, «7 дней бесплатно» на кнопках, блок «Без риска»). v3.0: по приёмам лендинга Тимочко — жирный+курсив в заголовках, ключевые слова градиентом, карусель «7 дней»,
      вопросы вокруг утёнка, бонус-блок, автор, живой счётчик до Навруза, кнопка после каждого блока. Тёмный стиль бота.
      v2.0 / v1.0 — старые версии/сайт/. Блок «Автор» ждёт согласования Азамата. -->
 <style>
@@ -54,6 +59,7 @@ section{padding-block:96px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 /* шапка */
+.lang{color:var(--muted);text-decoration:none;font:700 13px/1 var(--body);letter-spacing:.1em;border:1px solid var(--line);border-radius:99px;padding:8px 12px}.lang:hover{color:var(--fg)}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(0,0,0,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:#000}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
@@ -191,6 +197,51 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tiles b{font:800 28px/1 var(--body);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tiles span{font-size:13px;color:var(--muted);line-height:1.3}
 @media (max-width:1000px){.tiles{grid-template-columns:1fr 1fr}}
+.story{display:flex;flex-direction:column;gap:10px;max-width:60ch}.story p{margin:0;color:var(--soft);font-size:18px;line-height:1.55}
+/* калькулятор */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.calc-in{display:flex;flex-direction:column;gap:20px;min-width:0}.calc-in .pill{align-self:flex-start}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)}
+.fields input{font:800 30px/1 var(--body);color:var(--fg);background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:16px 18px;width:100%;font-variant-numeric:tabular-nums}
+.fields input:focus-visible{outline:2px solid var(--honey);outline-offset:1px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{font:700 16px/1.2 var(--body);color:var(--soft);background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;cursor:pointer}
+.seg button small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:3px}
+.seg button[aria-checked="true"]{background:rgba(255,214,10,.12);border-color:var(--honey);color:var(--fg)}
+.seg button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.calc-out{background:var(--card2);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.calc-out .big{font-size:clamp(48px,7vw,80px)}
+.calc-out .btn{margin-top:8px;font-size:13px;padding:20px 22px}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+@media (max-width:480px){.seg{gap:6px}.seg button{font-size:14px;padding:10px 4px;border-radius:14px}.seg button small{font-size:11px}.fields input{font-size:26px;padding:14px}}
+/* угадай калории */
+.quiz{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dish{all:unset;cursor:pointer;position:relative;background:var(--card);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.dish:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+.dish img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:filter .25s}
+.dish .dn{padding:14px 16px 0;font-weight:700;font-size:17px;color:var(--fg)}.dish .dn small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.dish .kc{padding:8px 16px 16px;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(6px);transition:.25s}
+.dish .kc b{font:800 26px/1.1 var(--body);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.dish .kc small{font-size:13px;color:var(--muted)}
+.dish .tap{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);color:#fff;font:700 13px/1 var(--body);padding:8px 12px;border-radius:99px}
+.dish[aria-pressed="true"] .kc{opacity:1;transform:none}.dish[aria-pressed="true"] .tap{display:none}
+@media (max-width:900px){.quiz{grid-template-columns:1fr 1fr}}
+/* сравнение */
+.cmpw{overflow-x:auto;border-radius:28px;background:var(--card)}
+.cmp{width:100%;min-width:640px;border-collapse:collapse;font-size:16px}
+.cmp th,.cmp td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th{font-size:14px;color:var(--muted);font-weight:700}
+.cmp th.us{color:var(--honey)}
+.cmp td.us{color:var(--fg);font-weight:700;background:rgba(255,214,10,.06)}
+.cmp td{color:var(--soft)}.cmp td.no{color:var(--muted)}
+/* отзывы */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rev{margin:0;background:var(--card);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rev blockquote{margin:0;font-size:18px;color:var(--fg)}.rev figcaption b{display:block}.rev figcaption span{color:var(--muted);font-size:14px}
+@media (max-width:860px){.revs{grid-template-columns:1fr}}
+/* телефон: короче подзаголовок */
+@media (max-width:640px){.lead .long{display:none}}
 /* цена */
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
 .plan{background:var(--card);border-radius:36px;padding:32px;display:flex;flex-direction:column;gap:16px;position:relative}
@@ -241,6 +292,7 @@ details p{padding:0 0 22px;color:var(--soft)}
   <div class="wrap">
     <a class="logo" href="/"><img src="duck/happy.webp" alt="" width="38" height="38">Ugly Duck</a>
     <div class="right">
+      <a class="lang" href="/uz/" hreflang="uz">UZ</a>
       <span class="tag">7 дней бесплатно</span>
       <a class="btn" href="https://t.me/uglyduck_game?start=site_top">Начать</a>
     </div>
@@ -255,7 +307,7 @@ details p{padding:0 0 22px;color:var(--soft)}
         <div class="hero-text">
           <span class="pill y">Тренер по еде и залу в Telegram</span>
           <h1 class="big">Из гадкого утёнка <i class="g">в лебедя</i> к Наврузу</h1>
-          <p class="lead">Худей к Наврузу без голодовок и ручного подсчёта: фоткаешь еду — бот считает калории, голосом записываешь зал, тренер пишет первым и не даёт бросить.</p>
+          <p class="lead">Худей к Наврузу без голодовок и ручного подсчёта: фоткаешь еду — бот считает калории<span class="long">, голосом записываешь зал, тренер пишет первым и не даёт бросить</span>.</p>
           <div class="count"><b id="days">—</b><span>дней до Навруза.<br>Хватит, чтобы стать другим.</span></div>
           <div><a class="btn" href="https://t.me/uglyduck_game?start=site_hero">Начать 7 дней бесплатно</a></div>
           <span class="note">7 дней, все функции · без карты · русский и oʻzbekcha</span>
@@ -270,7 +322,35 @@ details p{padding:0 0 22px;color:var(--soft)}
             <div class="m bot"><b>Записал: жим 3×8 по 60 кг 💪</b><br>В прошлый раз было 57,5 — новый рекорд! Следующий раз пробуем 62,5.<i>19:10</i></div>
           </div>
           <img class="peek" src="duck/strong.webp" alt="" width="640" height="640">
-        </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1б. Калькулятор -->
+  <section id="calc" style="padding-top:24px">
+    <div class="wrap">
+      <div class="panel calc">
+        <div class="calc-in">
+          <span class="pill y">Посчитай за 10 секунд</span>
+          <h2 class="h2">Сколько ты успеешь <i class="g">к Наврузу</i></h2>
+          <div class="fields">
+            <label for="c-now">Вес сейчас, кг<input id="c-now" type="number" inputmode="decimal" min="40" max="250" step="0.1" value="85"></label>
+            <label for="c-goal">Цель, кг<input id="c-goal" type="number" inputmode="decimal" min="40" max="250" step="0.1" value="75"></label>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Темп">
+            <button type="button" role="radio" aria-checked="false" data-pace="0.25">Спокойно<small>0,25 кг/нед</small></button>
+            <button type="button" role="radio" aria-checked="true" data-pace="0.5">Нормально<small>0,5 кг/нед</small></button>
+            <button type="button" role="radio" aria-checked="false" data-pace="0.75">Быстро<small>0,75 кг/нед</small></button>
+          </div>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <span class="muted" id="c-label">К Наврузу, 21 марта</span>
+          <b class="big g" id="c-res">−7,8 кг</b>
+          <p class="soft" id="c-text">будешь весить около 77,2 кг</p>
+          <p class="note">Те же темпы, что предлагает бот после анкеты. Каждую неделю он пересчитывает прогноз по твоему реальному весу.</p>
+          <a class="btn" href="https://t.me/uglyduck_game?start=site_calc">Хочу так же — 7 дней бесплатно</a>
+        </div>
       </div>
     </div>
   </section>
@@ -346,6 +426,21 @@ details p{padding:0 0 22px;color:var(--soft)}
     </div>
   </section>
 
+  <!-- 5б. Угадай калории -->
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <h2 class="h2" style="margin-bottom:12px">Угадай калории <i class="g">в кафе</i></h2>
+      <p class="soft" style="font-size:19px;margin-bottom:32px;max-width:60ch">Нажми на блюдо. Цифры — из справочника бота, по меню кафе Caravan в Ташкенте.</p>
+      <div class="quiz">
+        <button class="dish" type="button" aria-pressed="false"><img src="img/dish_plov.webp" alt="Плов" width="480" height="358"><span class="dn">Плов<small>порция 400 г</small></span><span class="kc"><b>800 ккал</b><small>Б 25 · Ж 44 · У 77</small></span><span class="tap">Сколько?</span></button>
+        <button class="dish" type="button" aria-pressed="false"><img src="img/dish_lagman_light.webp" alt="Лагман" width="480" height="358"><span class="dn">Лагман ручной<small>порция 450 г</small></span><span class="kc"><b>560 ккал</b><small>Б 26 · Ж 20 · У 68</small></span><span class="tap">Сколько?</span></button>
+        <button class="dish" type="button" aria-pressed="false"><img src="img/dish_soup.webp" alt="Шурпа" width="480" height="358"><span class="dn">Шурпа<small>порция 500 г</small></span><span class="kc"><b>440 ккал</b><small>Б 28 · Ж 24 · У 28</small></span><span class="tap">Сколько?</span></button>
+        <button class="dish" type="button" aria-pressed="false"><img src="img/dish_shashlik.webp" alt="Шашлык из курицы" width="480" height="358"><span class="dn">Шашлык из курицы<small>150 г</small></span><span class="kc"><b>285 ккал</b><small>Б 30 · Ж 18 · У 2</small></span><span class="tap">Сколько?</span></button>
+      </div>
+      <p class="soft" style="margin-top:20px;max-width:62ch">Шашлык с шурпой вместе почти как одна порция плова. Бот подскажет такое прямо за столом в кафе.</p>
+    </div>
+  </section>
+
   <!-- 6. Тон -->
   <section style="padding-top:24px">
     <div class="wrap">
@@ -384,7 +479,12 @@ details p{padding:0 0 22px;color:var(--soft)}
         <div class="txt">
           <span class="pill y">Кто сделал</span>
           <h2 class="h2">Бот ведёт <i class="g">меня самого</i></h2>
-          <p class="soft" style="font-size:19px">Я Азамат, маркетолог из Ташкента. Сделал Ugly Duck для себя: хотелось тренера, который знает плов, всегда на связи и не стоит как абонемент в премиум-клуб. 24 ноября начал вести через него себя — цель к Наврузу 2027.</p>
+          <div class="story">
+            <p>Я Азамат, маркетолог из Ташкента.</p>
+            <p>У отца в посёлке был спортзал в подвале под библиотекой. Назывался «Гадкий утёнок». Занятие стоило 25 рублей, денег зал не приносил 15 лет. Зато худые пацаны приходили туда утятами, а уходили лебедями. Отсюда и название бота.</p>
+            <p>Сам я в 2025 году с тренером сбросил до 78 кг. К ноябрю 2026 снова было 89,4. Тренер ушёл, привычки ушли за ним 😅</p>
+            <p>Короче, сделал тренера, который никуда не уходит: живёт в телефоне, пишет первым и знает, что такое плов. С 24 ноября веду через него себя, цель к Наврузу.</p>
+          </div>
           <div class="res">
             <div class="res-head"><b>Мои первые 5 дней</b><span>весы Mijia · 24.11 → 29.11.2026</span></div>
             <div class="tiles">
@@ -400,6 +500,35 @@ details p{padding:0 0 22px;color:var(--soft)}
       </div>
     </div>
   </section>
+
+  <!-- 8б. Сравнение -->
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <h2 class="h2" style="margin-bottom:32px">Чем отличается <i class="g">от остального</i></h2>
+      <div class="cmpw"><table class="cmp">
+        <thead><tr><th></th><th class="us">Ugly Duck</th><th>Приложение-счётчик</th><th>Живой тренер</th></tr></thead>
+        <tbody>
+          <tr><td>Считает калории по фото</td><td class="us">✓</td><td>✓</td><td class="no">—</td></tr>
+          <tr><td>Знает узбекскую кухню и меню кафе Ташкента</td><td class="us">✓</td><td class="no">редко</td><td>сам решает</td></tr>
+          <tr><td>Пишет первым и не даёт бросить</td><td class="us">✓ каждый день</td><td class="no">—</td><td>✓ в рабочее время</td></tr>
+          <tr><td>Ведёт и еду, и тренировки</td><td class="us">✓</td><td class="no">только еда</td><td>✓</td></tr>
+          <tr><td>На связи в 23:00, когда тянет на сладкое</td><td class="us">✓</td><td class="no">—</td><td class="no">—</td></tr>
+          <tr><td>Сколько стоит</td><td class="us">≈ 2 000 сум в день</td><td>бесплатно или подписка</td><td>оплата за каждую тренировку</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- 8в. Отзывы — СКРЫТО, пока тестеры не дадут согласие на цитаты. Включить: убрать hidden и вписать текст.
+  <section hidden style="padding-top:24px">
+    <div class="wrap">
+      <h2 class="h2" style="margin-bottom:32px">Что говорят <i class="g">первые утята</i></h2>
+      <div class="revs">
+        <figure class="rev"><blockquote>«…цитата…»</blockquote><figcaption><b>Имя</b><span>N дней с ботом · −N кг</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  -->
 
   <!-- 9. Цена -->
   <section id="price" style="padding-top:24px">
@@ -482,6 +611,33 @@ details p{padding:0 0 22px;color:var(--soft)}
   if (now.getTime() > t + 864e5) t = Date.UTC(y + 1, 2, 20, 19);
   const d = Math.max(0, Math.ceil((t - now.getTime()) / 864e5));
   for (const id of ["days", "days2"]) { const el = document.getElementById(id); if (el) el.textContent = d; }
+})();
+// Калькулятор: темпы как в боте (norms.ts PACES lose = 0.25 / 0.5 / 0.75 кг в неделю)
+(function(){
+  const $=id=>document.getElementById(id); if(!$("c-now")) return;
+  let pace=0.5;
+  const nav=(()=>{const n=new Date();let t=Date.UTC(n.getUTCFullYear(),2,20,19);if(n.getTime()>t+864e5)t=Date.UTC(n.getUTCFullYear()+1,2,20,19);return t})();
+  const fmt=x=>(Math.round(x*10)/10).toString().replace(".",",");
+  const dt=ms=>new Date(ms).toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
+  function calc(){
+    const now=+$("c-now").value, goal=+$("c-goal").value;
+    if(!(now>30&&goal>30)){ $("c-res").textContent="—"; $("c-text").textContent="Введи вес и цель"; return; }
+    if(goal>=now){ $("c-res").textContent="Набор"; $("c-text").textContent="Бот умеет вести и набор массы — скажи ему цель в анкете"; return; }
+    const weeks=Math.max(0,(nav-Date.now())/6048e5), need=now-goal, can=pace*weeks;
+    if(can>=need){ const done=Date.now()+need/pace*6048e5; $("c-label").textContent="Цель "+fmt(goal)+" кг"; $("c-res").textContent="к "+dt(done); $("c-text").textContent="успеешь до Навруза: −"+fmt(need)+" кг в безопасном для тела темпе"; }
+    else { $("c-label").textContent="К Наврузу, 21 марта"; $("c-res").textContent="−"+fmt(can)+" кг"; $("c-text").textContent="будешь весить около "+fmt(now-can)+" кг, а до цели дойдёшь к "+dt(Date.now()+need/pace*6048e5); }
+  }
+  document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{pace=+b.dataset.pace;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-checked",x===b));calc();}));
+  ["c-now","c-goal"].forEach(id=>$(id).addEventListener("input",calc)); calc();
+})();
+// Угадай калории
+document.querySelectorAll(".dish").forEach(d=>d.addEventListener("click",()=>d.setAttribute("aria-pressed",d.getAttribute("aria-pressed")!=="true")));
+// Аналитика: впиши ID — и счётчики включатся. Пусто — ничего не грузится.
+(function(){
+  const METRIKA_ID="", META_PIXEL_ID="";
+  if(METRIKA_ID){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(METRIKA_ID,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});}
+  if(META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",META_PIXEL_ID);fbq("track","PageView");}
+  document.querySelectorAll('a[href*="t.me/uglyduck_game"]').forEach(a=>a.addEventListener("click",()=>{const src=(a.href.split("start=")[1]||"site");try{window.ym&&METRIKA_ID&&ym(METRIKA_ID,"reachGoal","bot_click",{src});window.fbq&&fbq("track","Lead",{content_name:src});}catch(e){}}));
 })();
 // Стрелки карусели
 (function(){
