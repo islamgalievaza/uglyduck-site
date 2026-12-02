@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ugly Duck — оплата</title>
+<meta name="robots" content="noindex">
+<!--
+  v1.2 (02.12.2026): копия для uglyduck.uz/pay, абсолютные пути. v1.1: + пробная неделя и месяц со скидкой. v1.0: страница оплаты по персональной ссылке из бота (uid + plan + exp + sig).
+  Номер карты сюда не вводится — карта вводится на странице провайдера (Rahmat). Сейчас провайдер «test»:
+  тестовая оплата без денег, доступна только владельцу и тестерам (решает сервер).
+-->
+<style>
+:root{--bg:#000;--card:#121214;--line:#2c2c2e;--fg:#f5f5f7;--muted:#9a9aa0;--accent:#ffd60a;--good:#30d158;--bad:#ff6b5e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.duck{width:96px;height:96px;margin:4px auto 0;display:block}
+h1{font-size:24px;line-height:1.2;margin:0;text-align:center;text-wrap:balance}
+.sub{color:var(--muted);text-align:center;margin:-6px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.price b{font-size:28px;font-variant-numeric:tabular-nums}
+.price span{color:var(--muted)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.tl{display:flex;flex-direction:column;gap:8px;border-left:2px solid var(--line);padding-left:12px;margin-left:4px}
+.tl div{font-size:14px} .tl b{color:var(--accent)}
+label.field{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+input[type=tel]{font:inherit;color:var(--fg);background:#000;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+input[type=tel]:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+label.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+a{color:var(--accent)}
+button{font:600 17px/1 inherit;font-family:inherit;width:100%;border:0;border-radius:14px;padding:16px;background:var(--accent);color:#000;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.err{color:var(--bad);font-size:14px;text-align:center;min-height:1em}
+.note{color:var(--muted);font-size:13px;text-align:center}
+.ok{color:var(--good)}
+.badge{align-self:flex-start;font-size:12px;font-weight:600;color:#000;background:var(--accent);border-radius:99px;padding:2px 10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img class="duck" src="/duck/happy.webp" alt="" width="96" height="96">
+  <div id="loading" class="note">Загружаю…</div>
+
+  <section id="form" hidden>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <h1 id="hello">Подписка Ugly Duck</h1>
+      <p class="sub" id="goal"></p>
+      <div class="card">
+        <span class="badge" id="ptitle">Неделя</span>
+        <div class="price"><b id="pprice">12 000 сум</b><span id="pdays">7 дней</span></div>
+        <ul>
+          <li>Фото еды без ограничений</li>
+          <li>Тренер, который помнит тебя</li>
+          <li>Меню и корзинки на день</li>
+          <li>Тренировки и прогресс</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="font-weight:600">Что будет дальше</div>
+        <div class="tl">
+          <div><b>Сегодня</b> — оплата <span id="tl1"></span>, всё открыто</div>
+          <div><b id="tl2d">За день до конца</b> — напомню в боте и покажу итоги</div>
+          <div><b id="tl3d">Потом</b> — <span id="tl3"></span> автоматически. Отменить можно в любой момент: напиши боту «подписка»</div>
+        </div>
+      </div>
+      <div class="card">
+        <label class="field" for="phone">Телефон — для чека<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>
+        <label class="chk" for="a1"><input id="a1" type="checkbox">Согласен(на) с <a href="/oferta.html" target="_blank" rel="noopener">офертой</a> и обработкой персональных данных</label>
+        <label class="chk" for="a2"><input id="a2" type="checkbox">Согласен(на) на автопродление: после первого периода — <span id="a2t"></span> каждые 30 дней, пока не отменю</label>
+      </div>
+      <button id="pay">Оплатить картой</button>
+      <div class="err" id="err"></div>
+      <p class="note">Карту вводишь на защищённой странице платёжной системы — к нам номер не попадает. Uzcard, Humo, Visa, Mastercard.</p>
+    </div>
+  </section>
+
+  <section id="test" hidden>
+    <div class="card" style="gap:12px">
+      <span class="badge">Тест</span>
+      <div>Платёжная система ещё не подключена. Это тестовая оплата: денег не спишем, подписка включится как настоящая.</div>
+      <button id="testpay">Оплатить тестово</button>
+      <button class="ghost" id="testback">Назад</button>
+      <div class="err" id="err2"></div>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <div class="card" style="gap:12px;text-align:center">
+      <h1 class="ok">Готово ✅</h1>
+      <div id="doneTxt">Подписка включена. Подробности уже в боте.</div>
+      <button id="back">Вернуться в бота</button>
+    </div>
+  </section>
+
+  <section id="fatal" hidden>
+    <div class="card" style="text-align:center;gap:12px">
+      <div id="fatalTxt"></div>
+      <button id="back2">Вернуться в бота</button>
+    </div>
+  </section>
+</main>
+<script>
+const API = "https://pfdiblftrpeqjabuppcw.supabase.co/functions/v1/pay";
+const BOT = "https://t.me/uglyduck_game";
+const q = new URLSearchParams(location.search);
+const link = { uid: q.get("uid"), plan: q.get("plan"), exp: q.get("exp"), sig: q.get("sig") };
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n.toLocaleString("ru-RU").replace(/,/g, " ") + " сум";
+const fmtDate = (iso) => new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+function show(id) { for (const s of ["loading", "form", "test", "done", "fatal"]) $(s).hidden = s !== id; }
+async function call(body) {
+  const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...link, ...body }) });
+  return r.json().catch(() => ({ ok: false, error: "Сервер не ответил. Попробуй ещё раз." }));
+}
+function fatal(t) { $("fatalTxt").textContent = t; show("fatal"); }
+for (const id of ["back", "back2"]) $(id).onclick = () => { location.href = BOT; };
+
+let pending = null;
+(async () => {
+  if (!link.uid || !link.sig) return fatal("Открой оплату из бота: напиши ему «подписка».");
+  const r = await call({ action: "info" });
+  if (!r.ok) return fatal(r.error || "Что-то пошло не так.");
+  const p = r.plan;
+  $("hello").textContent = r.name ? `${r.name}, подключаем подписку` : "Подписка Ugly Duck";
+  $("goal").textContent = r.goal ? `Твоя цель: ${r.goal}` : "";
+  $("goal").hidden = !r.goal;
+  $("ptitle").textContent = p.title;
+  $("pprice").textContent = fmt(p.uzs);
+  $("pdays").textContent = p.days === 7 ? "7 дней" : p.days === 30 ? "30 дней" : `${p.days} дней`;
+  $("tl1").textContent = fmt(p.uzs);
+  $("tl3").textContent = `${fmt(p.next_uzs)} за месяц`;
+  $("a2t").textContent = fmt(p.next_uzs);
+  if (r.active_until) $("goal").textContent = (r.goal ? `Твоя цель: ${r.goal}. ` : "") + (r.active_trial ? `Пробная неделя до ${fmtDate(r.active_until)} — оплаченный период начнётся после неё.` : `Подписка уже активна до ${fmtDate(r.active_until)} — оплата продлит её.`), $("goal").hidden = false;
+  show("form");
+})();
+
+$("pay").onclick = async () => {
+  $("err").textContent = "";
+  $("pay").disabled = true;
+  const r = await call({ action: "start", phone: $("phone").value, agree_offer: $("a1").checked, agree_autorenew: $("a2").checked });
+  $("pay").disabled = false;
+  if (!r.ok) { $("err").textContent = r.error || "Не получилось."; return; }
+  if (r.redirect) { location.href = r.redirect; return; }
+  if (r.test) { pending = r; show("test"); }
+};
+$("testback").onclick = () => show("form");
+$("testpay").onclick = async () => {
+  $("testpay").disabled = true;
+  const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "test_confirm", payment_id: pending.payment_id, ptoken: pending.ptoken }) }).then((x) => x.json()).catch(() => ({ ok: false, error: "Сервер не ответил." }));
+  $("testpay").disabled = false;
+  if (!r.ok) { $("err2").textContent = r.error || "Не получилось."; return; }
+  $("doneTxt").textContent = r.until ? `Подписка до ${fmtDate(r.until)}. Подробности уже в боте.` : "Подписка включена. Подробности уже в боте.";
+  show("done");
+};
+</script>
+</body>
+</html>
