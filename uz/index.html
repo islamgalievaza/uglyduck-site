@@ -285,6 +285,22 @@ details p{padding:0 0 22px;color:var(--soft)}
 .mcta{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,transparent,#000 40%);display:none}
 .mcta .btn{width:100%;padding:20px}
 @media (max-width:640px){.mcta{display:block}body{padding-bottom:88px}}
+
+/* v4.0 */
+.beta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft)}.beta b{color:var(--honey);font-variant-numeric:tabular-nums}
+.anchor{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 40px}
+.anchor div{background:var(--card);border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.anchor div.us{box-shadow:inset 0 0 0 2px var(--honey)}
+.anchor span{font-size:14px;color:var(--muted)}.anchor b{font:800 24px/1.1 var(--body);letter-spacing:-.02em}
+.anchor .x{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#ff5a5a}
+.bonus39{display:flex;align-items:center;gap:16px;max-width:760px;margin:16px auto 0;background:linear-gradient(90deg,#2d2511,#141416);border-radius:28px;padding:20px 24px}
+.bonus39 .e{font-size:30px}.bonus39 div>b{display:block;font-size:18px;margin-bottom:4px}.bonus39 span{color:var(--soft);font-size:15px;line-height:1.4}
+.paytrust{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px;margin-top:18px;font-size:14px;color:var(--muted)}
+.paytrust .card{border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-weight:800;color:var(--soft);letter-spacing:.04em}
+.chal{margin-top:2px}.chal .bar{height:10px;border-radius:99px;background:var(--card2);overflow:hidden;margin:8px 0 4px}
+.chal .bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px}
+.chal .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+@media (max-width:760px){.anchor{grid-template-columns:1fr}.anchor b{font-size:21px}}
 </style>
 </head>
 <body>
@@ -312,7 +328,8 @@ details p{padding:0 0 22px;color:var(--soft)}
           <div class="count"><b id="days">—</b><span>kun qoldi Navroʻzgacha.<br>Butunlay oʻzgarishga yetadi.</span></div>
           <div><a class="btn" href="https://t.me/uglyduck_game?start=uz_site_hero">7 kun bepul boshlash</a></div>
           <span class="note">7 kun, barcha funksiyalar · kartasiz · ruscha va oʻzbekcha</span>
-          <a class="proof" href="#author"><img src="../img/azamat.webp" alt="" width="28" height="28"><span>Muallifning oʻzi botda: dastlabki 5 kunda <b>−0,7 kg</b> →</span></a>
+          <div class="beta"><span>24-noyabrdan yopiq beta:</span><span><b>72</b> kishi</span><span><b>169</b> ta ovqat hisoblandi</span></div>
+          <a class="proof" href="#author"><img src="../img/azamat.webp" alt="" width="28" height="28"><span>Muallif botda ochiq ozyapti: 5 kunda <b>−0,7 kg</b> →</span></a>
         </div>
         <div class="chat" aria-label="Bot bilan yozishma namunasi">
           <div class="chat-top"><img src="../duck/happy.webp" alt="" width="40" height="40"><div><b>Ugly Duck</b><span>murabbiy · onlayn</span></div></div>
@@ -487,7 +504,8 @@ details p{padding:0 0 22px;color:var(--soft)}
             <p>Xullas, hech qayoqqa ketmaydigan murabbiy yaratdim: telefoningda yashaydi, birinchi boʻlib yozadi va palov nimaligini biladi. 24-noyabrdan beri oʻzimni u orqali olib boryapman, maqsad — Navroʻzgacha.</p>
           </div>
           <div class="res">
-            <div class="res-head"><b>Mening dastlabki 5 kunim</b><span>Mijia tarozisi · 24.11 → 29.11.2026</span></div>
+            <div class="res-head"><b>Ochiq challenj: men → Navroʻz</b><span>Mijia tarozisi · 24.11 → 29.11.2026</span></div>
+            <div class="chal"><div class="bar"><i id="chal-bar"></i></div><div class="meta"><span>24-noyabr · 89,4 kg</span><span><b id="chal-day">—</b> kun</span><span>21-mart</span></div></div>
             <div class="tiles">
               <div><b class="g">−0,7 kg</b><span>vazn: 89,4 → 88,7</span></div>
               <div><b class="g">−0,7%</b><span>yogʻ: 27,7 → 27,0</span></div>
@@ -536,13 +554,19 @@ details p{padding:0 0 22px;color:var(--soft)}
     <div class="wrap">
       <h2 class="h2 center" style="margin-bottom:12px">Bir hafta bepul. <i class="g">Keyin hal qilasan</i></h2>
       <p class="soft center" style="font-size:19px;margin-bottom:44px">Boshlash uchun karta kerak emas. Obunani bekor qilish — bir bosishda.</p>
+      <div class="anchor">
+        <div><span>Zaldagi murabbiy</span><b class="x">100 000 soʻmdan</b><span>bitta mashgʻulot uchun</span></div>
+        <div><span>Dietolog</span><b class="x">200 000 soʻmdan</b><span>bitta qabul, keyin oʻzing</span></div>
+        <div class="us"><span>Ugly Duck</span><b class="g">≈ 2 000 soʻm</b><span>kuniga — somsadan arzon, 24/7 aloqada</span></div>
+      </div>
       <div class="plans">
         <div class="plan"><span class="name">Sinov haftasi</span><div class="price">0 <small>soʻm</small></div><span class="per">7 kun</span><ul><li>7 kun, barcha funksiyalar</li><li>kartasiz</li><li>har bir odamga bir marta</li></ul><a class="btn alt" href="https://t.me/uglyduck_game?start=uz_site_trial">Boshlash</a></div>
         <div class="plan main"><span class="badge">Asosiy</span><span class="name">Oy</span><div class="price">59 000 <small>soʻm</small></div><span class="per">30 kun uchun</span><ul><li>ovqat surati, murabbiy, menyu, mashgʻulotlar</li><li>oʻzi uzayadi, bir kun oldin eslataman</li><li>kuniga 2 000 soʻmdan kam</li></ul><a class="btn" href="https://t.me/uglyduck_game?start=uz_site_month">Bepul boshlash</a></div>
         <div class="plan"><span class="name">3 oy</span><div class="price">149 000 <small>soʻm</small></div><span class="per">90 kun uchun</span><ul><li>≈ oyiga 49 700 soʻm</li><li>aynan Navroʻzgacha</li><li>keyin — avtomatik ravishda oylik</li></ul><a class="btn alt" href="https://t.me/uglyduck_game?start=uz_site_quarter">Bepul boshlash</a></div>
       </div>
       <div class="guar"><span class="e">🛡</span><div><b>Tavakkalsiz</b><span>Bir hafta — kartasiz. Obuna boʻlib, fikringdan qaytdingmi — bir bosishda bekor qilasan, birinchi toʻlovni esa soʻrov boʻyicha 3 kun ichida qaytaramiz.</span></div></div>
-      <p class="note center" style="margin-top:18px">Sinov haftasidan keyin bot birinchi oyni 39 000 soʻmga taklif qilishi mumkin.</p>
+      <div class="bonus39"><span class="e">🎁</span><div><b>Birinchi oy — 59 000 emas, 39 000</b><span>Bu taklifni bot sinov haftasining oxirgi kunida yuboradi, u 24 soat amal qiladi. Navroʻzgacha <b id="days3">—</b> kun qoldi — hozir boshlasang, koʻproq ulgurasan.</span></div></div>
+      <div class="paytrust"><span>Karta bilan toʻlov</span><span class="card">UZCARD</span><span class="card">HUMO</span><span>Rahmat (Multicard) orqali · bot karta maʼlumotlarini koʻrmaydi · avtouzaytirish botdagi tugma bilan oʻchiriladi</span></div>
     </div>
   </section>
 
@@ -611,7 +635,7 @@ details p{padding:0 0 22px;color:var(--soft)}
   let t = Date.UTC(y, 2, 20, 19);
   if (now.getTime() > t + 864e5) t = Date.UTC(y + 1, 2, 20, 19);
   const d = Math.max(0, Math.ceil((t - now.getTime()) / 864e5));
-  for (const id of ["days", "days2"]) { const el = document.getElementById(id); if (el) el.textContent = d; }
+  for (const id of ["days", "days2", "days3"]) { const el = document.getElementById(id); if (el) el.textContent = d; }
 })();
 // Калькулятор: темпы как в боте (norms.ts PACES lose = 0.25 / 0.5 / 0.75 кг в неделю)
 (function(){
@@ -647,6 +671,15 @@ document.querySelectorAll(".dish").forEach(d=>d.addEventListener("click",()=>d.s
   const step = () => (row.querySelector(".day")?.offsetWidth ?? 400) + 16;
   document.getElementById("prev").onclick = () => row.scrollBy({ left: -step(), behavior: "smooth" });
   document.getElementById("next").onclick = () => row.scrollBy({ left: step(), behavior: "smooth" });
+})();
+
+// v4.0: шкала челленджа автора 24.11.2026 → Навруз 21.03.2027
+(function(){
+  const s = Date.UTC(2026,10,23,19), e = Date.UTC(2027,2,20,19), n = Date.now();
+  const tot = Math.round((e - s)/864e5), day = Math.min(tot, Math.max(1, Math.ceil((n - s)/864e5)));
+  const b = document.getElementById("chal-bar"), t = document.getElementById("chal-day");
+  if (b) b.style.width = (day/tot*100).toFixed(1) + "%";
+  if (t) t.textContent = day + " / " + tot;
 })();
 </script>
 </body>
